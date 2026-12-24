@@ -1,9 +1,14 @@
 ---
+import { CONTACT_EMAIL } from '../consts';
+
 const today = new Date();
 ---
 
 <footer>
-	&copy; {today.getFullYear()} Yanxiang Zhang. All rights reserved.
+	<p class="copyright">&copy; {today.getFullYear()} Yanxiang Zhang. All rights reserved.</p>
+	<p class="contact-line">
+		Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+	</p>
 	<div class="social-links">
 		<a href="https://github.com/kyrie21z" target="_blank">
 			<span class="sr-only">Go to my GitHub</span>
@@ -23,6 +28,21 @@ const today = new Date();
 		color: rgb(var(--gray));
 		text-align: center;
 		font-size: 0.85rem;
+	}
+	footer p {
+		margin: 0;
+	}
+	.contact-line {
+		margin-top: 0.4em;
+	}
+	.contact-line a {
+		color: rgb(var(--gray));
+		text-decoration: none;
+		overflow-wrap: anywhere;
+	}
+	.contact-line a:hover {
+		color: rgb(var(--black));
+		text-decoration: underline;
 	}
 	.social-links {
 		display: flex;
