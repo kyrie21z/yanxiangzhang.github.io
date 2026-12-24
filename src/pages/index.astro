@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import FormattedDate from '../components/FormattedDate.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import PageShell from '../layouts/PageShell.astro';
 import { loadNoteCatalog } from '../lib/blog-collection';
 import monicaImage from '../assets/monica.png';
@@ -25,6 +25,7 @@ const { featured: featuredPost, remaining: remainingPosts } = catalog.homeFeed()
 					<div class="hero-links">
 						<a class="button" href="/blog/research-notes/">Read research notes <span aria-hidden="true">↗</span></a>
 						<a class="text-link" href="https://github.com/kyrie21z" target="_blank">GitHub <span aria-hidden="true">↗</span></a>
+						<a class="text-link email-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
 					</div>
 				</div>
 				<div class="portrait">
@@ -71,11 +72,12 @@ const { featured: featuredPost, remaining: remainingPosts } = catalog.homeFeed()
 	.accent-dot { color: var(--accent); }
 	.hero-description { max-width: 36rem; margin: 0 0 1.25rem; color: rgb(var(--gray)); font-size: 1.1rem; line-height: 1.6; }
 	.research-interests { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0 0 1.5rem; padding: 0; list-style: none; font-size: 0.82rem; }
-	.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+	.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
 	.button { display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.65rem 1rem; border-radius: var(--radius-control); background: rgb(var(--black)); color: var(--bg); text-decoration: none; font-size: 0.85rem; }
 	.button:hover { background: var(--accent-dark); color: var(--bg); }
 	.text-link { color: rgb(var(--gray-dark)); text-decoration: none; font-size: 0.85rem; }
 	.text-link:hover { color: var(--accent); }
+	.email-link { overflow-wrap: anywhere; }
 	.portrait { text-align: center; }
 	.portrait img { display: block; width: 160px; height: 160px; object-fit: cover; border-radius: var(--radius-card); }
 	.portrait p { margin: 0.75rem 0 0; color: rgb(var(--gray)); font-size: 0.75rem; font-style: italic; }
